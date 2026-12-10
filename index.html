@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>6th Technopreneurship Pitching Competition</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background-image: url("photos/bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+header{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:rgb(245, 238, 238);
+    padding:40px 20px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+header h1{
+    font-size:2.7rem;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:1.1rem;
+    opacity:0.9;
+}
+
+.dashboard{
+    max-width:1300px;
+    margin:auto;
+    padding:25px;
+}
+
+.announcement{    background:#686565;    padding:20px;    border-radius:12px;    border:1px solid #e5e7eb;    margin-bottom:20px;}
+.announcement h2{    font-size:1.3rem;    margin-bottom:8px;    color:#111827;}
+.announcement p{    color:#6b7280;    font-size:0.95rem;}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.tab-btn{
+    padding:12px 20px;
+    border:none;
+    background:#dbeafe;
+    color:#1e3a8a;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.tab-btn:hover,
+.tab-btn.active{
+    background:#2563eb;
+    color:white;
+}
+
+.tab-content{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tab-content.active{
+    display:block;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+    padding:14px;
+    text-align:left;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.award-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.award{
+    background:linear-gradient(135deg,#eff6ff,#dbeafe);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.award h3{
+    color:#1d4ed8;
+    margin-bottom:10px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:#0f172a;
+    color:white;
+}
+
+@media(max-width:768px){
+    header h1{
+        font-size:2rem;
+    }
+}
+
+.event-card{
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(179, 141, 141, 0.3);
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:30px;
+    max-width:1500px;
+    margin:auto;
+}
+.event-card1{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:30px;
+    max-width:1500px;
+    margin:auto;
+}
+
+.event-card h2{
+    font-size:1.8rem;
+    color:#e5e8f0;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:#6b7280;
+    margin-bottom:25px;
+    font-size:0.95rem;
+}
+
+.event-details{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.event-card p{
+    font-size:0.95rem;
+    color:#c9cdd4;
+    margin:0;
+}
+.detail{
+    background:#f9fafb;
+    border-radius:12px;
+    padding:18px;
+    text-align:center;
+}
+
+.detail span{
+    font-size:1.5rem;
+    display:block;
+    margin-bottom:8px;
+}
+
+.detail p{
+    color:#374151;
+    font-size:0.95rem;
+}
+.guest-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-top:20px;
+    width:100%;
+}
+
+.guest-card{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:16px;
+    text-align:center;
+}
+
+.guest-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.guest-card h3{
+    font-size:1.1rem;
+    margin:6px 0;
+    color:#dde4f1;
+}
+
+.spec{
+    font-size:0.9rem;
+    color:#2563eb;
+    margin-bottom:8px;
+}
+
+.bio{
+    font-size:0.85rem;
+    color:#6b7280;
+}
+#scoreForm table{
+    width:100%;
+    margin-top:10px;
+}
+
+#scoreForm input{
+    width:80px;
+    padding:5px;
+}
+
+#loginBox{
+    text-align:center;
+    padding:20px;
+}
+.go-scoring{
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    color: white;
+    padding: 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: center;
+    width: 250px;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.go-scoring:hover{
+    transform: translateY(-5px);
+    opacity: 0.9;
+}
+
+.go-scoring h3{
+    margin-bottom: 5px;
+}
+
+.go-scoring p{
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>6th Technopreneurship Pitching Competition</h1>
+    <p>Supervised by Asst. Prof. Phoebe Ruth Alithea B. Sudaria, MSc.</p>
+</header>
+
+<section class="dashboard">
+
+<div class="event-card">
+
+    <h3>Important Details</h3>
+
+
+
+<div class="event-card1">
+    <p>
+       •Date: December 11, 2026 (Friday)<br> •Time: 1:00 PM – 5:00 PM <br> •Venue: ICT 3C
+    </p>
+</div>
+<br>
+<center>
+<h2>Guest Panelist</h2>
+<p class="subtitle">Meet the invited experts for the BCA122 Project Presentation</p>
+</center>
+<div class="guest-container">
+
+    <div class="guest-card">
+        <img src="PHOTOS/judge1.jpg" alt="Guest 1">
+        <h3>Dr. Rabel B. Catayoc, DM</h3>
+       <i> <p class="spec">Business Innovation, Entrepreneurship, Business Management, Human Resource Development, Software Quality Assurance, and Social Psychology. </p></i>
+       <br> <p class="bio">Dr. Rabel B. Catayoc is an Assistant Professor IV at Mindanao State University–Iligan Institute of Technology (MSU-IIT) and the Director of the Center for Business Innovation and Economic Development (CBIED). He holds a Doctor of Management degree and has multidisciplinary academic qualifications in business management, applied technology, software quality assurance, and psychology. His professional interests include business innovation, entrepreneurship, organizational development, and technology-driven solutions.</p>
+    </div>
+
+    <div class="guest-card">
+        <img src="PHOTOS/judge2.jpg" alt="Guest 2">
+        <h3>Mr. Gary Paolo Macasieb</h3>
+        <i><p class="spec">Software Engineering, Database Systems, Technical Support, Data Analysis, Quality Assurance, AI Training Data Evaluation, and Digital Technology. </p></i>
+        <br><p class="bio">Gary Paolo Ong Macasieb is a Cum Laude graduate of Bachelor of Science in Information Technology, majoring in Database Systems, from Mindanao State University – Iligan Institute of Technology (MSU-IIT), where he graduated in 2017. He is also a recipient of the Mayor's Excellence Award and is currently pursuing a second bachelor's degree in Physics at the same institution.</p>        
+    </div>
+
+    <div class="guest-card">
+        <img src="PHOTOS/judge3.png" alt="Guest 3">
+        <h3>Mr. Leonhel Fortin</h3>
+       <i> <p class="spec">Agentic AI Engineering, Artificial Intelligence, Software Development, Research and Innovation, Entrepreneurship, Startup Development, Smart Cities, and Technology Commercialization. </p></i>
+       <br><p class="bio">Leonhel Fortin is the Agentic Engineering Lead and Co-Founder of Zeal Highlights, Co-Founder and CEO of Researchere, and a lecturer at Mindanao State University–Iligan Institute of Technology (MSU-IIT). He holds a Master of Science in Computer Applications from MSU-IIT and is a Magna Cum Laude graduate with an interdisciplinary background in Computer Science and Computer Applications. An accomplished researcher and entrepreneur, he has received national and international recognition for his innovations, particularly in AI, real-time pothole detection, and startup development. </p>
+    </div>
+
+    <div class="guest-card">
+        <img src="PHOTOS/judge4.jpeg" alt="Guest 4">
+        <h3>Ms. Collien Princess Pepito</h3>
+        <i><p class="spec">Internet of Things, Artificial Intelligence, Machine Learning</p></i>
+        <br><p class="bio">Collien Princess C. Pepito, MSCA, is an Assistant Lecturer at the Department of Computer Applications, College of Computer Studies, MSU-IIT. She earned both her Master of Science in Computer Applications (2024) and her Bachelor of Science in Computer Applications major in Embedded Systems (2022) from MSU-IIT, which she graduated as Cum Laude. Her research interests include Embedded Systems, Internet of Things, and Artificial Intelligence. She is committed to advancing intelligent technologies through teaching and applied research.</p>
+
+</div>
+
+
+</div>
+<center><div class="go-scoring">
+    <h3>Panel Scoring System</h3>
+    <a href="scorepage.html"> Go to Scoring Page</a>
+</div></center>
+<br>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('rubrics')">Rubrics</button>
+        <button class="tab-btn" onclick="openTab('matrix')">Presentation Matrix</button>
+        <button class="tab-btn" onclick="openTab('schedule')">Schedule Matrix</button>
+        <button class="tab-btn" onclick="openTab('awards')">Awards</button>
+        <button class="tab-btn" onclick="openTab('loginBox')">scoreForm</button>
+    </div>
+
+    <!-- RUBRICS -->
+     <h2>Presentation Rubrics</h2>
+    <div id="rubrics" class="tab-content active">
+        
+
+<table>
+    <tr>
+        <th>Criteria</th>
+        <th>Weight</th>
+    </tr>
+    <tr>
+        <td>Innovation and Originality</td>
+        <td>20%</td>
+    </tr>
+    <tr>
+        <td>Problem Identification and Solution</td>
+        <td>15%</td>
+    </tr>
+    <tr>
+        <td>Market Potential and Customer Validation</td>
+        <td>15%</td>
+    </tr>
+    <tr>
+        <td>Business Model and Financial Viability</td>
+        <td>20%</td>
+    </tr>
+    <tr>
+        <td>Technical Feasibility and Product Development</td>
+        <td>15%</td>
+    </tr>
+    <tr>
+        <td>Pitching and Communication</td>
+        <td>10%</td>
+    </tr>
+    <tr>
+        <td>Question and Answer</td>
+        <td>5%</td>
+    </tr>
+    <tr>
+        <th>TOTAL</th>
+        <th>100%</th>
+    </tr>
+</table>
+
+    </div>
+
+    <!-- PRESENTATION MATRIX -->
+    <div id="matrix" class="tab-content">
+        <h2>Presentation Matrix Links</h2>
+
+
+<table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+    <thead>
+        <tr>
+            <th>Project Title</th>
+            <th>Team Members</th>
+            <th>Brochure</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Student Service Marketplace</td>
+            <td>Orbe, Honeyjay; Rocamora, Joshua; Gapito, Neilroie</td>
+            <td>Not yet provided</td>
+        </tr>
+        <tr>
+            <td>SapaTry</td>
+            <td>Villareal, Kevin Christian; Lumangcag, Jhun Paul; Quintana, Kent Paolo; Arbutante, Aaron</td>
+            <td>Not yet provided</td>
+        </tr>
+        <tr>
+            <td>RentWise</td>
+            <td>Ismael, Ali Tabrani; Manding, Mahatir; Dipatuan, Aman</td>
+            <td><a href="https://drive.google.com/file/d/10O7cBWDMm88RwagAwHGHFIj06fjJF0mH/view?usp=drivesdk" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+        <tr>
+            <td>TilaBuhay</td>
+            <td>Gumama, Yasmen; Lahoy-lahoy, Heart; Catipay, Shiela May; Abayan, Robbie Alan</td>
+            <td><a href="https://drive.google.com/file/d/160l0Q_w7CsQHgLRZmVG1W4qRWDgt-LFx/view?usp=drivesdk" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+        <tr>
+            <td>PRINTDALI</td>
+            <td>Villanueva, Ken Jhim; Sherie Longcob; Mendoza, Cassandra</td>
+            <td><a href="https://cdn.fbsbx.com/v/t59.2708-21/944426247_1870495904382796_7033327262072452744_n.pdf/PrintDali-Brochure.pdf?_nc_cat=106&ccb=1-7&_nc_sid=2b0e22&_nc_eui2=AeHb5sEPHADQsr9ilOoW7y58Q9OGHYnTtq5D04YdidO2rtsneDRA8GVhnDbns4I3ct8ZC8cMExYC69EgY3ypxNUq&_nc_ohc=hTffVzZ7JRcQ7kNvwGBdYWR&_nc_oc=AdqkJoLIC28AHntrglR4Zdt7kog7hWRHpxiFzZ-lN9Im5DuJDfe4Mfl2b2JoNrGzpm4&_nc_ad=z-m&_nc_cid=0&_nc_zt=7&_nc_ht=cdn.fbsbx.com&_nc_gid=YuBL50tvXRMeChoWBj8VFg&_nc_ss=7a338&oh=03_Q7cD7AG4n0WUKy2eeWXfWaXLununWC4ZeaDT7h0pJNO-ue2XMg&oe=6B1BFF33&dl=1" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+        <tr>
+            <td>EcoReward</td>
+            <td>Cañete, Aimee Blanche; Pogenio, Rafael; Legaspi, Adams Troy</td>
+            <td><a href="https://drive.google.com/file/d/1yK-8W0fryMXWofrrG063H23fV16eE5PJ/view?usp=sharing" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+        <tr>
+            <td>NaasiDoc</td>
+            <td>Castillo, Princess April; Udto, Angeli; Preagido, Francis Wayne; Ambal, Jiandale</td>
+            <td><a href="https://drive.google.com/file/d/1vsdOoJa-WKQ1kyzjnYPAhOmkGGtFAEOc/view?usp=sharing" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+        <tr>
+            <td>Pocket Stylist</td>
+            <td>Sansarona, Binyusoph; Mecarsos, Arianne; Beroy, Renato; Lupoz, Sherie Grace</td>
+            <td><a href="https://drive.google.com/file/d/178O0qrGQjUV4S1BGPvNAj7_AVBN7bj5Q/view?usp=drivesdk" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+        <tr>
+            <td>Oddjobs</td>
+            <td>Estrada, Charles Daniel; Giganto, Elizabeth; Vergara, Joseph Alan; Montefalcon, Perch Arnel II</td>
+            <td><a href="https://drive.google.com/file/d/1hNxUR9sHYSbJhhn3RZyljhPUcOG2Ckih/view?usp=drivesdk" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+        <tr>
+            <td>Halo</td>
+            <td>Remo, Karl Vincent; Lauma, Amer Patrick; John Wiel Jayme; John Paul Maluya</td>
+            <td><a href="https://drive.google.com/file/d/1UdwUMNPHSaKbfRB_ofS9oPnimW_mipwr/view?usp=drive_link" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+        <tr>
+            <td>DigiStamp</td>
+            <td>Tanque, Shanice Reih; Hassan, Dja-ver; Cañete, Phoebien; Soronio, Mary Grace</td>
+            <td><a href="https://drive.google.com/file/d/1AGeTuXtEGAmhSt88kadIElIG7Gr4sHjd/view?usp=drive_link" target="_blank">🔗 View Brochure</a></td>
+        </tr>
+    </tbody>
+</table>
+
+    </div>
+
+    <!-- SCHEDULE -->
+    <div id="schedule" class="tab-content">
+        <h2>Schedule Matrix</h2>
+
+    <h2>Afternoon Presentation Matrix</h2>
+    <p><strong>Schedule:</strong> 1:00 PM - 3:45 PM</p>
+    <p><strong>Pitching:</strong> 10 Minutes | <strong>Q&A:</strong> 5 Minutes</p>
+
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>Project Title</th>
+            <th>Team Members</th>
+        </tr>
+
+        <tr>
+            <td>1:00 - 1:15 PM</td>
+            <td>Student Service Marketplace</td>
+            <td>Orbe, Honeyjay; Rocamora, Joshua; Gapito, Neilroie</td>
+        </tr>
+
+        <tr>
+            <td>1:15 - 1:30 PM</td>
+            <td>SapaTry</td>
+            <td>Villareal, Kevin Christian; Lumangcag, Jhun Paul; Quintana, Kent Paolo; Arbutante, Aaron</td>
+        </tr>
+
+        <tr>
+            <td>1:30 - 1:45 PM</td>
+            <td>RentWise</td>
+            <td>Ismael, Ali Tabrani; Manding, Mahatir; Dipatuan, Aman</td>
+      </tr>
+
+        <tr>
+            <td>1:45 - 2:00 PM</td>
+            <td>TilaBuhay</td>
+            <td>Gumama, Yasmen; Lahoy-lahoy, Heart; Catipay, Shiela May; Abayan, Robbie Alan</td>
+     </tr>
+
+        <tr>
+            <td>2:00 - 2:15 PM</td>
+            <td>PRINTDALI</td>
+            <td>Villanueva, Ken Jhim; Sherie Longcob; Mendoza, Cassandra</td>
+         </tr>
+
+        <tr>
+            <td>2:15 - 2:30 PM</td>
+            <td>EcoReward</td>
+            <td>Cañete, Aimee Blanche; Pogenio, Rafael; Legaspi, Adams Troy</td>
+        </tr>
+
+        <tr>
+            <td>2:30 - 2:45 PM</td>
+            <td>NaasiDoc</td>
+            <td>Castillo, Princess April; Udto, Angeli; Preagido, Francis Wayne; Ambal, Jiandale</td>
+         </tr>
+
+        <tr>
+            <td>2:45 - 3:00 PM</td>
+            <td>Pocket Stylist</td>
+            <td>Sansarona, Binyusoph; Mecarsos, Arianne; Beroy, Renato; Lupoz, Sherie Grace</td>
+        </tr>
+
+        <tr>
+            <td>3:00 - 3:15 PM</td>
+            <td>Oddjobs</td>
+            <td>Estrada, Charles Daniel; Giganto, Elizabeth; Vergara, Joseph Alan; Montefalcon, Perch Arnel II</td>
+        </tr>
+
+        <tr>
+            <td>3:15 - 3:30 PM</td>
+            <td>Halo</td>
+            <td>Remo, Karl Vincent; Lauma, Amer Patrick; John Wiel Jayme; John Paul Maluya</td>
+         </tr>
+
+        <tr>
+            <td>3:30 - 3:45 PM</td>
+            <td>DigiStamp</td>
+            <td>Tanque, Shanice Reih; Hassan, Dja-ver; Cañete, Phoebien; Soronio, Mary Grace</td>
+        </tr>
+    </table>
+</div>
+
+    </div>
+
+    <!-- AWARDS -->
+    <div id="awards" class="tab-content">
+        <h2>Project Awards</h2>
+
+
+                <div class="award-box">
+
+                    <div class="award">
+                        <h3>🏆 Best Innovative Business Concept</h3>
+                        <p>Recognizes the team with the most original, creative, and innovative business idea that effectively addresses an identified problem or market need.</p>
+                    </div>
+
+                    <div class="award">
+                        <h3>🎨 Best Brochure Design</h3>
+                        <p>Recognizes the team with the most visually appealing, creative, and professionally designed brochure, demonstrating excellent layout, organization, readability, and branding.</p>
+                    </div>
+
+                    <div class="award">
+                        <h3>🎤 Best Pitch Presentation</h3>
+                        <p>Recognizes the team that demonstrates exceptional communication, confidence, clarity, presentation delivery, and ability to respond effectively to the judges' questions.</p>
+                    </div>
+
+                </div>
+
+    </div>
+
+    <div id="scoring" class="tab-content">
+
+    <h2>Panel Scoring System</h2>
+
+    <!-- Password Gate -->
+    <div id="loginBox">
+        <p>Enter Password to Access Scoring</p>
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <button onclick="checkPassword()">Enter</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+
+    <!-- Scoring Form -->
+    <div id="scoreForm" style="display:none;">
+
+        <table>
+            <tr>
+                <th>Criteria</th>
+                <th>Score (0–100)</th>
+            </tr>
+
+            <tr>
+                <td>Project Design (25%)</td>
+                <td><input type="number" id="design"></td>
+            </tr>
+
+            <tr>
+                <td>Research Organization (20%)</td>
+                <td><input type="number" id="research"></td>
+            </tr>
+
+            <tr>
+                <td>Delivery & Communication (20%)</td>
+                <td><input type="number" id="delivery"></td>
+            </tr>
+
+            <tr>
+                <td>Methodology Correctness (20%)</td>
+                <td><input type="number" id="method"></td>
+            </tr>
+
+            <tr>
+                <td>Technical Execution (15%)</td>
+                <td><input type="number" id="tech"></td>
+            </tr>
+        </table>
+
+        <br>
+
+        <button onclick="calculateScore()">Calculate Score</button>
+        <button onclick="saveScore()">Save Score</button>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<footer>
+    BCA172 6th Technopreneurship © 2026
+</footer>
+
+<script>
+function openTab(tabId){
+
+    let contents = document.querySelectorAll('.tab-content');
+    let buttons = document.querySelectorAll('.tab-btn');
+
+    contents.forEach(content => {
+        content.classList.remove('active');
+    });
+
+    buttons.forEach(button => {
+        button.classList.remove('active');
+    });
+
+    document.getElementById(tabId).classList.add('active');
+
+    event.currentTarget.classList.add('active');
+}
+const PASSWORD = "bca122"; // change this password
+
+function checkPassword(){
+    let input = document.getElementById("passwordInput").value;
+
+    if(input === PASSWORD){
+        document.getElementById("scoreForm").style.display = "block";
+        document.getElementById("loginBox").style.display = "none";
+    } else {
+        document.getElementById("error").innerText = "Incorrect password!";
+    }
+}
+
+function calculateScore(){
+
+    let design = document.getElementById("design").value * 0.25;
+    let research = document.getElementById("research").value * 0.20;
+    let delivery = document.getElementById("delivery").value * 0.20;
+    let method = document.getElementById("method").value * 0.20;
+    let tech = document.getElementById("tech").value * 0.15;
+
+    let total = design + research + delivery + method + tech;
+
+    document.getElementById("result").innerText = 
+        "Total Score: " + total.toFixed(2);
+}
+
+function saveScore(){
+
+    let scoreData = {
+        design: document.getElementById("design").value,
+        research: document.getElementById("research").value,
+        delivery: document.getElementById("delivery").value,
+        method: document.getElementById("method").value,
+        tech: document.getElementById("tech").value
+    };
+
+    localStorage.setItem("panelScore", JSON.stringify(scoreData));
+
+    alert("Score Saved Successfully!");
+}
+</script>
+
+</body>
+</html>
